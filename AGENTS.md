@@ -6,9 +6,9 @@ Reference material sits outside the repo, next to the main checkout, in `../refe
 
 ## Where the rebuild stands
 
-- `main` is the live site: Next.js 14, static export, deployed to GitHub Pages by `.github/workflows/nextjs.yml`. Leave `main`, `.github/` and `CNAME` alone.
-- `rebuild` is the base branch for all new work. The site is being rebuilt there and replaces `main` only when a person decides to launch.
-- `rebuild` has two deployments, each on its `workers.dev` address with its own D1 database. The preview Worker, `katefrench-preview` (`env.preview` in `wrangler.jsonc`), uses Turnstile's test keys and sends lead email to a verified address; a person deploys it with `pnpm deploy:preview`. The production Worker, `katefrench` (the top level of `wrangler.jsonc`), is staged for launch and is not on the live domain yet. The live domain is untouched.
+- `rebuild` is the live site and the base branch for all new work. `main` is the old Next.js site, deployed to GitHub Pages by `.github/workflows/nextjs.yml`; nothing points to it anymore. Leave `main`, `.github/` and `CNAME` alone.
+- The production Worker, `katefrench` (the top level of `wrangler.jsonc`), serves katefrench.me as a custom domain and keeps its `workers.dev` address, with its own D1 database. A person deploys it with `pnpm deploy:production`, which builds with the real Turnstile site key. `www` redirects to the bare domain with a Cloudflare redirect rule.
+- The preview Worker, `katefrench-preview` (`env.preview` in `wrangler.jsonc`), lives only on its `workers.dev` address with its own D1 database. It uses Turnstile's test keys and sends lead email to a verified address; a person deploys it with `pnpm deploy:preview`. `routes` is inherited, so `env.preview` sets it to `[]`.
 - Agents and factory jobs never run `wrangler deploy` or `pnpm deploy:preview`, and never create or change Cloudflare or Google resources.
 
 ## Stack on `rebuild`

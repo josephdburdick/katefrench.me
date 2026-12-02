@@ -3,6 +3,8 @@
   "name": "katefrench",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
+  "routes": [{ "pattern": "katefrench.me", "custom_domain": true }],
+  "workers_dev": true,
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
@@ -35,6 +37,8 @@
     "preview": {
       "name": "katefrench-preview",
       "workers_dev": true,
+      // Routes are inherited, so the preview must not claim the live domain.
+      "routes": [],
       "send_email": [{ "name": "EMAIL" }],
       "ratelimits": [
         {
