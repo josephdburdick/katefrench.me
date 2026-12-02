@@ -26,8 +26,7 @@
     {
       "binding": "DB",
       "database_name": "katefrench",
-      // Placeholder: nothing on this branch deploys.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8cd0036e-4763-4a0b-965f-13f37109cb0a",
       "migrations_dir": "migrations",
     },
   ],

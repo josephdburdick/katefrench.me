@@ -8,7 +8,7 @@ Reference material sits outside the repo, next to the main checkout, in `../refe
 
 - `main` is the live site: Next.js 14, static export, deployed to GitHub Pages by `.github/workflows/nextjs.yml`. Leave `main`, `.github/` and `CNAME` alone.
 - `rebuild` is the base branch for all new work. The site is being rebuilt there and replaces `main` only when a person decides to launch.
-- `rebuild` has one deployment: a preview Worker, `katefrench-preview`, on its `workers.dev` address with its own D1 database (`env.preview` in `wrangler.jsonc`). Only a person deploys it, with `pnpm deploy:preview`. It uses Turnstile's test keys and sends lead email to a verified address. The live domain is untouched.
+- `rebuild` has two deployments, each on its `workers.dev` address with its own D1 database. The preview Worker, `katefrench-preview` (`env.preview` in `wrangler.jsonc`), uses Turnstile's test keys and sends lead email to a verified address; a person deploys it with `pnpm deploy:preview`. The production Worker, `katefrench` (the top level of `wrangler.jsonc`), is staged for launch and is not on the live domain yet. The live domain is untouched.
 - Agents and factory jobs never run `wrangler deploy` or `pnpm deploy:preview`, and never create or change Cloudflare or Google resources.
 
 ## Stack on `rebuild`
