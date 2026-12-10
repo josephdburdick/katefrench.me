@@ -6,6 +6,7 @@ import {
   useLocation,
 } from "react-router"
 
+import AppToolbar from "./components/global/AppToolbar"
 import BookingPage from "./pages/BookingPage"
 import CVPage from "./pages/CVPage"
 import ContactPage from "./pages/ContactPage"
@@ -35,6 +36,7 @@ function Root() {
   return (
     <>
       <Outlet />
+      <AppToolbar />
       <ScrollRestoration />
     </>
   )

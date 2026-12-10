@@ -235,6 +235,15 @@
   view-transition-name: kf-footer;
 }
 
+.vt-toolbar {
+  view-transition-name: kf-toolbar;
+}
+
+/* Room under the footer for the installed app's fixed toolbar. */
+[data-app-toolbar] body {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
 main {
   view-transition-name: kf-main;
 }
@@ -285,7 +294,9 @@ main {
 ::view-transition-old(kf-header),
 ::view-transition-new(kf-header),
 ::view-transition-old(kf-footer),
-::view-transition-new(kf-footer) {
+::view-transition-new(kf-footer),
+::view-transition-old(kf-toolbar),
+::view-transition-new(kf-toolbar) {
   animation: none;
   mix-blend-mode: normal;
 }
