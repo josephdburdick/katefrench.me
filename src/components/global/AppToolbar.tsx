@@ -14,12 +14,14 @@ import { useLocation, useNavigate } from "react-router"
 import SiteLink from "./SiteLink"
 
 const item =
-  "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-md py-2 text-xs font-medium text-foreground/80 transition-colors hover:bg-primary/15 active:bg-primary/25 focus-visible:outline-2 focus-visible:outline-foreground aria-[current=page]:text-primary"
+  "group flex min-w-0 flex-1 flex-col items-center gap-1 rounded-md py-1.5 text-xs font-medium text-foreground/70 focus-visible:outline-2 focus-visible:outline-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
 
 function Label({ icon, text }: { icon: ReactNode; text: string }) {
   return (
     <>
-      {icon}
+      <span className="group-hover:bg-primary/10 group-active:bg-primary/20 group-aria-[current=page]:bg-primary/25 flex h-8 w-14 items-center justify-center rounded-full transition-colors">
+        {icon}
+      </span>
       <span className="truncate">{text}</span>
     </>
   )
@@ -33,6 +35,7 @@ function BackButton({ pathname }: { pathname: string }) {
       <button
         type="button"
         className={item}
+        aria-current="page"
         onClick={() =>
           window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" })
         }
