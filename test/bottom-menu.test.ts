@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { showsAppToolbar } from "../src/lib/app-toolbar"
+import { showsBottomMenu } from "../src/lib/bottom-menu"
 
-describe("showsAppToolbar", () => {
+describe("showsBottomMenu", () => {
   it.each(["/", "/cv", "/contact", "/privacy", "/nowhere", "/editorial"])(
     "shows on %s",
-    (path) => expect(showsAppToolbar(path)).toBe(true),
+    (path) => expect(showsBottomMenu(path)).toBe(true),
   )
 
   it.each([
@@ -13,5 +13,5 @@ describe("showsAppToolbar", () => {
     "/edit/abc/leads/1",
     "/booking/abc",
     "/booking/time/abc",
-  ])("hides on %s", (path) => expect(showsAppToolbar(path)).toBe(false))
+  ])("hides on %s", (path) => expect(showsBottomMenu(path)).toBe(false))
 })

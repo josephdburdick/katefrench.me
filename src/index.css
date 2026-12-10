@@ -235,13 +235,19 @@
   view-transition-name: kf-footer;
 }
 
-.vt-toolbar {
-  view-transition-name: kf-toolbar;
+.vt-bottom-menu {
+  view-transition-name: kf-bottom-menu;
 }
 
-/* Room under the footer for the installed app's fixed toolbar. */
-[data-app-toolbar] body {
-  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+/* Room under the footer for the fixed bottom menu, which a browser shows only below md. */
+[data-bottom-menu="app"] body {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@media (width < 48rem) {
+  [data-bottom-menu="browser"] body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 main {
@@ -295,8 +301,8 @@ main {
 ::view-transition-new(kf-header),
 ::view-transition-old(kf-footer),
 ::view-transition-new(kf-footer),
-::view-transition-old(kf-toolbar),
-::view-transition-new(kf-toolbar) {
+::view-transition-old(kf-bottom-menu),
+::view-transition-new(kf-bottom-menu) {
   animation: none;
   mix-blend-mode: normal;
 }
