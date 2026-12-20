@@ -323,7 +323,7 @@ function CallStep({
 const panelClass =
   "flex min-w-0 flex-col gap-5 rounded-3xl border border-primary/20 bg-secondary p-[clamp(1.1rem,3vw,1.75rem)]"
 
-const headingClass = "text-2xl text-primary focus:outline-none"
+const headingClass = "text-2xl text-primary-strong focus:outline-none"
 
 export default function ContactForm({
   email,

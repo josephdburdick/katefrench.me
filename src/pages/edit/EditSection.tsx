@@ -171,7 +171,7 @@ function SectionForm({
           key={name}
           className="border-primary/20 bg-secondary flex min-w-0 flex-col gap-4 rounded-lg border p-4"
         >
-          <legend className="font-display text-primary px-1 text-lg">
+          <legend className="font-display text-primary-strong px-1 text-lg">
             {labelParts([name])[0]}
           </legend>
           {render(value, [name], Array.isArray(value) ? 0 : 1)}

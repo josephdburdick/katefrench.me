@@ -11,7 +11,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "vt-header text-primary container flex items-center justify-between py-4 md:py-8",
+        "vt-header text-primary-strong container flex items-center justify-between py-4 md:py-8",
       )}
     >
       <h1 className="inline-flex flex-nowrap items-center gap-2 text-xl font-bold">

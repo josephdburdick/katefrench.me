@@ -92,11 +92,11 @@ function NumbersForm({ token, entry }: { token: string; entry: EditEntry }) {
             key={item.id}
             className="border-primary/20 bg-secondary flex min-w-0 flex-col gap-4 rounded-lg border p-4"
           >
-            <legend className="font-display text-primary px-1 text-lg">
+            <legend className="font-display text-primary-strong px-1 text-lg">
               Number {i + 1}
             </legend>
             <p
-              className="font-display text-primary text-4xl"
+              className="font-display text-primary-strong text-4xl"
               aria-hidden="true"
             >
               {typeof value === "number"

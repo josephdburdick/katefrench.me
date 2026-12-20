@@ -24,7 +24,7 @@ export default function DateSpan({ date }: Props) {
   }
 
   return (
-    <div className="text-primary flex items-center justify-start gap-2">
+    <div className="text-primary-strong flex items-center justify-start gap-2">
       <time className="whitespace-nowrap">{renderDate(date.start)}</time>
       <span className="border-muted-foreground h-px max-w-6 min-w-4 grow border-t">
         <span className="sr-only">&mdash;</span>

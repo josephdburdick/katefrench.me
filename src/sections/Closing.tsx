@@ -40,7 +40,7 @@ export default function Closing() {
         <p className="max-w-[34rem] text-lg">{text}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <SiteLink
-            className="bg-primary-foreground text-foreground hover:bg-foreground hover:text-primary-foreground active:bg-foreground/85 focus-visible:outline-foreground rounded-lg px-6 py-[0.7rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-background text-foreground hover:bg-foreground hover:text-background active:bg-foreground/85 focus-visible:outline-foreground rounded-lg px-6 py-[0.7rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             href={contact.url}
           >
             {contact.text}

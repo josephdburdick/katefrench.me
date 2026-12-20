@@ -13,7 +13,7 @@ export default function Opening() {
         <span className="text-foreground/70 text-xs font-semibold tracking-[0.07em] uppercase">
           {intro.location}
         </span>
-        <h2 className="font-display text-primary text-[clamp(2.25rem,4vw+1.5rem,4.25rem)] leading-none font-semibold tracking-[-0.035em] text-balance">
+        <h2 className="font-display text-primary-strong text-[clamp(2.25rem,4vw+1.5rem,4.25rem)] leading-none font-semibold tracking-[-0.035em] text-balance">
           {intro.heading1}
           <br />
           {intro.heading2}
@@ -30,7 +30,7 @@ export default function Opening() {
             {intro.link.text}
           </SiteLink>
           <SiteLink
-            className="text-primary font-medium underline underline-offset-4"
+            className="text-primary-strong font-medium underline underline-offset-4"
             href={resume.url}
           >
             {resume.text}

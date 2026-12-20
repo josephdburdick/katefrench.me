@@ -117,7 +117,7 @@ export default function BookingPage() {
     body = <p aria-live="polite">Loading…</p>
   } else if (loaded.state !== "open") {
     body = (
-      <h2 className="text-primary text-2xl font-light">
+      <h2 className="text-primary-strong text-2xl font-light">
         This link has already been used
       </h2>
     )
@@ -147,7 +147,7 @@ export default function BookingPage() {
     )
     body = suggesting ? (
       <>
-        <h2 className="text-primary text-2xl font-light">
+        <h2 className="text-primary-strong text-2xl font-light">
           Suggest another time
         </h2>
         {asked}
@@ -183,7 +183,7 @@ export default function BookingPage() {
       </>
     ) : (
       <>
-        <h2 className="text-primary text-2xl font-light">
+        <h2 className="text-primary-strong text-2xl font-light">
           {confirm ? "Confirm this call?" : "Decline this call?"}
         </h2>
         {asked}
@@ -221,7 +221,7 @@ export default function BookingPage() {
       <main className="container flex max-w-xl flex-1 flex-col justify-center gap-4 py-16">
         {body}
         <p>
-          <SiteLink className="text-primary underline" href="/">
+          <SiteLink className="text-primary-strong underline" href="/">
             Back to the home page
           </SiteLink>
         </p>

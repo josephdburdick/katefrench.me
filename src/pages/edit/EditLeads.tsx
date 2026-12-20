@@ -26,7 +26,9 @@ function LeadsList({ token, data }: { token: string; data: LeadsResponse }) {
       <dl className="border-primary/20 bg-secondary grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border p-4 sm:grid-cols-3">
         <div className="col-span-full flex gap-2">
           <dt className="font-semibold">This month:</dt>
-          <dd className="font-display text-primary">{summary.thisMonth}</dd>
+          <dd className="font-display text-primary-strong">
+            {summary.thisMonth}
+          </dd>
         </div>
         {LEAD_STATUSES.map(({ value, label }) => (
           <div key={value} className="flex gap-2">
@@ -35,7 +37,7 @@ function LeadsList({ token, data }: { token: string; data: LeadsResponse }) {
           </div>
         ))}
       </dl>
-      <p className="font-display text-primary text-xl">
+      <p className="font-display text-primary-strong text-xl">
         {summary.byStatus.new} new
       </p>
       <div className="flex min-w-0 flex-col gap-1.5">

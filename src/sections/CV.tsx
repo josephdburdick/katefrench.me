@@ -108,7 +108,7 @@ function Hero(
 }
 
 function Title({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl font-light text-primary">{children}</h2>
+  return <h2 className="text-2xl font-light text-primary-strong">{children}</h2>
 }
 
 function Section({

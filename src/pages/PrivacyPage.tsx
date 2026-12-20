@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <>
       <Header />
       <main className="container max-w-2xl space-y-6 py-12">
-        <h1 className="text-primary text-4xl font-semibold tracking-tight">
+        <h1 className="text-primary-strong text-4xl font-semibold tracking-tight">
           {privacy?.attributes.title ?? "Privacy"}
         </h1>
         {privacy ? (
