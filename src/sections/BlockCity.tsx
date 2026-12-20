@@ -1,5 +1,6 @@
 import { CELLS, cityLayout } from "@/lib/block-city"
 import { type NumberItem, blocksFor, captionFor } from "@/lib/numbers"
+import { useReducedMotion } from "@/lib/reduced-motion"
 import { cn } from "@/lib/utils"
 import { useEffect, useRef, useState } from "react"
 
@@ -24,9 +25,7 @@ export default function BlockCity({
     return item ? [{ ...button, item }] : []
   })
   const [selected, setSelected] = useState(0)
-  const [still] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  )
+  const still = useReducedMotion()
   const [drawn, setDrawn] = useState(false)
   const [auto, setAuto] = useState(true)
   const [inView, setInView] = useState(false)

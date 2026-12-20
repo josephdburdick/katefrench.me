@@ -8,6 +8,7 @@ import { edit, editHeaders } from "./edit"
 import { editLeads } from "./edit-leads"
 import { editResume } from "./edit-resume"
 import type { Env } from "./env"
+import { pages } from "./pages"
 import { rateLimit } from "./rate-limit"
 import { servicesFor } from "./services"
 
@@ -27,6 +28,8 @@ edit.route("/resume", editResume)
 app.route("/api/edit/:token", edit)
 
 app.all("/api/*", (c) => c.json({ error: "not found" }, 404))
+
+app.route("/", pages)
 
 export default {
   fetch: app.fetch,

@@ -1,15 +1,27 @@
-import { ContentProvider } from "@/components/providers/ContentProvider"
+import {
+  type Content,
+  ContentProvider,
+} from "@/components/providers/ContentProvider"
 import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
-import { RouterProvider } from "react-router"
+import { createRoot, hydrateRoot } from "react-dom/client"
+import { RouterProvider, createBrowserRouter } from "react-router"
 
 import "./index.css"
-import { router } from "./router"
+import { routes } from "./router"
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!
+const rendered = document.getElementById("content")
+const initial = rendered
+  ? (JSON.parse(rendered.textContent!) as Content)
+  : undefined
+
+const app = (
   <StrictMode>
-    <ContentProvider>
-      <RouterProvider router={router} />
+    <ContentProvider initial={initial}>
+      <RouterProvider router={createBrowserRouter(routes)} />
     </ContentProvider>
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (initial) hydrateRoot(root, app)
+else createRoot(root).render(app)

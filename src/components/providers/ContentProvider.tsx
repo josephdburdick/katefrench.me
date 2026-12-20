@@ -1,3 +1,4 @@
+import type { Content } from "@/lib/content"
 import {
   type ReactNode,
   createContext,
@@ -6,14 +7,7 @@ import {
   useState,
 } from "react"
 
-type ContentEntry = {
-  attributes: any
-  content: string
-  html: string
-  draft: boolean
-}
-
-export type Content = Record<string, ContentEntry>
+export type { Content }
 
 type State =
   | { status: "loading" }
@@ -33,10 +27,20 @@ function loadContent() {
   return request
 }
 
-export function ContentProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<State>({ status: "loading" })
+/** `initial` is the content the Worker rendered the page with; when given, no request is made. */
+export function ContentProvider({
+  children,
+  initial,
+}: {
+  children: ReactNode
+  initial?: Content
+}) {
+  const [state, setState] = useState<State>(
+    initial ? { status: "ready", data: initial } : { status: "loading" },
+  )
 
   useEffect(() => {
+    if (initial) return
     let active = true
     loadContent().then(
       (data) => active && setState({ status: "ready", data }),
@@ -45,7 +49,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [initial])
 
   if (state.status === "loading") {
     return <p className="container py-8">Loading…</p>

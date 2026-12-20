@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from "react"
 import {
   Outlet,
+  type RouteObject,
   ScrollRestoration,
-  createBrowserRouter,
   useLocation,
 } from "react-router"
 
@@ -42,7 +42,7 @@ function Root() {
   )
 }
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <Root />,
     children: [
@@ -61,4 +61,4 @@ export const router = createBrowserRouter([
       { path: "*", element: <NotFound /> },
     ],
   },
-])
+]
