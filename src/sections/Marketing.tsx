@@ -26,7 +26,7 @@ export default function Marketing() {
               <span className="text-foreground/70 text-[0.8125rem] font-medium">
                 {item.company}
               </span>
-              <h3 className="font-display text-primary text-[1.625rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance">
+              <h3 className="font-display text-primary-strong text-[1.625rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance">
                 {item.title}
               </h3>
               <p className="text-[0.9375rem]">{item.text}</p>

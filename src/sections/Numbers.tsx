@@ -12,7 +12,7 @@ export default function Numbers() {
       <ul className="grid grid-cols-2 gap-6 md:grid-cols-4">
         {items.map((item: NumberItem) => (
           <li key={item.id} className="flex min-w-0 flex-col gap-1">
-            <span className="font-display text-primary text-[clamp(2.5rem,5.5vw,4.5rem)] leading-none font-medium tracking-[-0.02em] [overflow-wrap:anywhere] tabular-nums">
+            <span className="font-display text-primary-strong text-[clamp(2.5rem,5.5vw,4.5rem)] leading-none font-medium tracking-[-0.02em] [overflow-wrap:anywhere] tabular-nums">
               {formatNumber(item)}
             </span>
             <span className="text-[0.9375rem]">{item.label}</span>

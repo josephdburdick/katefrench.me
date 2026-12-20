@@ -219,7 +219,7 @@ function ResumeForm({ token, data }: { token: string; data: ResumeContent }) {
             key={section.id}
             className="border-primary/20 bg-secondary flex min-w-0 flex-col gap-4 rounded-lg border p-4"
           >
-            <legend className="font-display text-primary px-1 text-lg">
+            <legend className="font-display text-primary-strong px-1 text-lg">
               {section.title.trim() || "New section"}
             </legend>
             <div className="flex flex-wrap items-end gap-3">
@@ -295,7 +295,7 @@ function ResumeForm({ token, data }: { token: string; data: ResumeContent }) {
                               {entry.start} to{" "}
                               {entry.current ? "now" : entry.end}
                               {" · "}
-                              <span className="text-primary underline underline-offset-4">
+                              <span className="text-primary-strong underline underline-offset-4">
                                 {expanded ? "Close" : "Edit"}
                               </span>
                             </span>

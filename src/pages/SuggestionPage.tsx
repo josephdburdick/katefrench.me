@@ -79,14 +79,14 @@ export default function SuggestionPage() {
     body = <p aria-live="polite">Loading…</p>
   } else if (loaded.state !== "open") {
     body = (
-      <h2 className="text-primary text-2xl font-light">
+      <h2 className="text-primary-strong text-2xl font-light">
         This link has already been used
       </h2>
     )
   } else if (result?.state === "confirmed") {
     body = (
       <div role="status" className="flex flex-col gap-3">
-        <h2 className="text-primary text-2xl font-light">
+        <h2 className="text-primary-strong text-2xl font-light">
           Your call is confirmed
         </h2>
         <p>
@@ -94,7 +94,7 @@ export default function SuggestionPage() {
           video.
         </p>
         <p>
-          <a className="text-primary underline" href={result.videoLink}>
+          <a className="text-primary-strong underline" href={result.videoLink}>
             {result.videoLink}
           </a>
         </p>
@@ -118,7 +118,9 @@ export default function SuggestionPage() {
     const taken = result?.state === "taken"
     body = picking ? (
       <>
-        <h2 className="text-primary text-2xl font-light">Pick another time</h2>
+        <h2 className="text-primary-strong text-2xl font-light">
+          Pick another time
+        </h2>
         {taken && (
           <p role="status" className="font-semibold">
             That time was just taken. Pick another one.
@@ -158,7 +160,7 @@ export default function SuggestionPage() {
       </>
     ) : (
       <>
-        <h2 className="text-primary text-2xl font-light">
+        <h2 className="text-primary-strong text-2xl font-light">
           Kate suggested another time
         </h2>
         <p>
@@ -199,7 +201,7 @@ export default function SuggestionPage() {
       <main className="container flex max-w-xl flex-1 flex-col justify-center gap-4 py-16">
         {body}
         <p>
-          <SiteLink className="text-primary underline" href="/">
+          <SiteLink className="text-primary-strong underline" href="/">
             Back to the home page
           </SiteLink>
         </p>

@@ -50,7 +50,7 @@ export default function Venues() {
               <span className="text-foreground/70 text-[0.8125rem]">
                 {role.when}
               </span>
-              <h3 className="font-display text-primary text-[1.625rem] leading-[1.1] font-medium tracking-[-0.02em]">
+              <h3 className="font-display text-primary-strong text-[1.625rem] leading-[1.1] font-medium tracking-[-0.02em]">
                 {role.title}
               </h3>
               <p>{role.paragraph}</p>

@@ -8,7 +8,7 @@ import { Link } from "react-router"
 import type { LoadState } from "./api"
 
 export const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center rounded-md font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  "inline-flex min-h-11 min-w-11 items-center rounded-md font-medium text-primary-strong underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 export const cardLinkClass =
   "border-primary/30 bg-secondary hover:border-primary hover:bg-primary/15 active:bg-primary/25 focus-visible:outline-foreground flex min-h-14 items-center justify-between gap-3 rounded-lg border px-4 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -78,7 +78,7 @@ export default function EditShell<T>({
               )}
             </nav>
           )}
-          <h2 className="font-display text-primary text-2xl break-words md:text-3xl">
+          <h2 className="font-display text-primary-strong text-2xl break-words md:text-3xl">
             {title}
           </h2>
           {state.status === "loading" && <p>Loading…</p>}

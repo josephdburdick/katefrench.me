@@ -16,7 +16,7 @@ export default function FirstCall() {
               key={i}
               className="border-border flex flex-col gap-1 border-t py-4"
             >
-              <span className="font-display text-primary text-[1.375rem] leading-none font-medium tabular-nums">
+              <span className="font-display text-primary-strong text-[1.375rem] leading-none font-medium tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="mt-1 font-semibold">{step.title}</span>

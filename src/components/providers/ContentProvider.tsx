@@ -59,7 +59,10 @@ export function ContentProvider({
     return (
       <p className="container py-8">
         Couldn&apos;t load this page.{" "}
-        <a className="text-primary underline" href={window.location.href}>
+        <a
+          className="text-primary-strong underline"
+          href={window.location.href}
+        >
           Please refresh.
         </a>
       </p>

@@ -28,7 +28,7 @@ export default function ContactPage() {
               <span className="bg-primary/10 absolute inset-0 rounded-b-full mix-blend-overlay" />
             </span>
             <div className="flex flex-col gap-3">
-              <p className="font-display text-primary text-[clamp(2rem,2.5vw+1rem,3.25rem)] leading-none font-semibold tracking-[-0.035em] text-balance">
+              <p className="font-display text-primary-strong text-[clamp(2rem,2.5vw+1rem,3.25rem)] leading-none font-semibold tracking-[-0.035em] text-balance">
                 {intro.heading1}
                 <br />
                 {intro.heading2}
