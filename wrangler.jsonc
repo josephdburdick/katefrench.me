@@ -8,7 +8,14 @@
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/", "/cv", "/contact", "/privacy"],
+    "run_worker_first": [
+      "/api/*",
+      "/.well-known/*",
+      "/",
+      "/cv",
+      "/contact",
+      "/privacy",
+    ],
   },
   "send_email": [{ "name": "EMAIL" }],
   // Per visitor and per minute; see worker/rate-limit.ts.

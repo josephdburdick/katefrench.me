@@ -1,0 +1,16 @@
+# Kate French
+
+> Kate French signs New York's venues and event organizers to AdmitONE, building the company's New York market on her own. Before that, she spent ten years working in restaurants and bars. She lives in Brooklyn.
+
+The site shows her sales work with real numbers, her resume, and a contact form where hiring managers, recruiters, venue owners and event organizers can reach her and ask for a call.
+
+## Pages
+
+- [Home](https://katefrench.me/): her sales numbers, how she built the New York market, and her work with venues
+- [Resume](https://katefrench.me/cv): her experience, education and certifications
+- [Contact](https://katefrench.me/contact): send her a message and pick a time for a call
+- [Privacy](https://katefrench.me/privacy): what the contact form collects and how it is used
+
+## Elsewhere
+
+- [LinkedIn](https://linkedin.com/in/katefrench)

@@ -29,6 +29,9 @@ app.route("/api/edit/:token", edit)
 
 app.all("/api/*", (c) => c.json({ error: "not found" }, 404))
 
+// Without this, the app shell answers with HTML, which agents read as a broken manifest.
+app.all("/.well-known/*", (c) => c.text("not found", 404))
+
 app.route("/", pages)
 
 export default {

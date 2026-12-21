@@ -77,4 +77,15 @@ describe("rendered pages", () => {
       await env.DB.prepare("ALTER TABLE content_moved RENAME TO content").run()
     }
   })
+
+  it("answers 404 for well-known paths instead of the app shell", async () => {
+    for (const path of [
+      "/.well-known/ai-catalog.json",
+      "/.well-known/ard.json",
+    ]) {
+      const res = await page(path)
+      expect(res.status, path).toBe(404)
+      expect(await res.text(), path).not.toContain("<!doctype")
+    }
+  })
 })
