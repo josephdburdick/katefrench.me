@@ -19,4 +19,7 @@ quotes:
   - text: "Kate has been developing content for our website, standardizing workflows, as well as managing an increase of +2000% in lead submissions thanks to our NYC meta campaign!"
     name: Head of Sales
     company: AdmitONE
+  - text: "Kate has been a strategic voice in so much of what we've done with Cue Quest. She tested the app with real users, found where they got stuck, and helped us decide what to fix first. Her research keeps shaping what we build, and she helped double our sign-ups."
+    name: Joe
+    company: Present Day
 ---
