@@ -22,5 +22,5 @@ twitter:
   image: ${basePath}/assets/images/kate-looking-up.webp
   site: "@kfrenchfry"
 linkedin:
-  profile: https://www.linkedin.com/in/katherinesfrench
+  profile: https://linkedin.com/in/katefrench
 ---
