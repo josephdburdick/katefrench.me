@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react"
+import { type ComponentType, useLayoutEffect, useRef } from "react"
 import {
   Outlet,
   type RouteObject,
@@ -7,19 +7,13 @@ import {
 } from "react-router"
 
 import BottomMenu from "./components/global/BottomMenu"
-import BookingPage from "./pages/BookingPage"
-import CVPage from "./pages/CVPage"
-import ContactPage from "./pages/ContactPage"
 import Home from "./pages/Home"
 import NotFound from "./pages/NotFound"
-import PrivacyPage from "./pages/PrivacyPage"
-import SuggestionPage from "./pages/SuggestionPage"
-import EditHome from "./pages/edit/EditHome"
-import EditLead from "./pages/edit/EditLead"
-import EditLeads from "./pages/edit/EditLeads"
-import EditNumbers from "./pages/edit/EditNumbers"
-import EditResume from "./pages/edit/EditResume"
-import EditSection from "./pages/edit/EditSection"
+
+// Everything but the home page loads on demand, so a first visit downloads only what the home page needs.
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
+  Component: (await load()).default,
+})
 
 const depth = (path: string) => path.split("/").filter(Boolean).length
 
@@ -47,17 +41,41 @@ export const routes: RouteObject[] = [
     element: <Root />,
     children: [
       { path: "/", element: <Home /> },
-      { path: "/cv", element: <CVPage /> },
-      { path: "/contact", element: <ContactPage /> },
-      { path: "/privacy", element: <PrivacyPage /> },
-      { path: "/booking/time/:token", element: <SuggestionPage /> },
-      { path: "/booking/:token", element: <BookingPage /> },
-      { path: "/edit/:token", element: <EditHome /> },
-      { path: "/edit/:token/numbers", element: <EditNumbers /> },
-      { path: "/edit/:token/resume", element: <EditResume /> },
-      { path: "/edit/:token/sections/:key", element: <EditSection /> },
-      { path: "/edit/:token/leads", element: <EditLeads /> },
-      { path: "/edit/:token/leads/:id", element: <EditLead /> },
+      { path: "/cv", lazy: page(() => import("./pages/CVPage")) },
+      { path: "/contact", lazy: page(() => import("./pages/ContactPage")) },
+      { path: "/privacy", lazy: page(() => import("./pages/PrivacyPage")) },
+      {
+        path: "/booking/time/:token",
+        lazy: page(() => import("./pages/SuggestionPage")),
+      },
+      {
+        path: "/booking/:token",
+        lazy: page(() => import("./pages/BookingPage")),
+      },
+      {
+        path: "/edit/:token",
+        lazy: page(() => import("./pages/edit/EditHome")),
+      },
+      {
+        path: "/edit/:token/numbers",
+        lazy: page(() => import("./pages/edit/EditNumbers")),
+      },
+      {
+        path: "/edit/:token/resume",
+        lazy: page(() => import("./pages/edit/EditResume")),
+      },
+      {
+        path: "/edit/:token/sections/:key",
+        lazy: page(() => import("./pages/edit/EditSection")),
+      },
+      {
+        path: "/edit/:token/leads",
+        lazy: page(() => import("./pages/edit/EditLeads")),
+      },
+      {
+        path: "/edit/:token/leads/:id",
+        lazy: page(() => import("./pages/edit/EditLead")),
+      },
       { path: "*", element: <NotFound /> },
     ],
   },
