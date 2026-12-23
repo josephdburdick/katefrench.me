@@ -3,6 +3,12 @@ import { useApi } from "@/components/providers/ContentProvider"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+// The stored src is locked, so the smaller copies are keyed by it. Any other src falls back to the plain file.
+const PORTRAIT_SRCSET: Record<string, string> = {
+  "/assets/images/kate-looking-up.webp":
+    "/assets/images/kate-looking-up--sm.webp 384w, /assets/images/kate-looking-up--md.webp 768w, /assets/images/kate-looking-up.webp 1242w",
+}
+
 export default function Opening() {
   const { data } = useApi()
   const { attributes: intro, html } = data.intro
@@ -44,6 +50,8 @@ export default function Opening() {
           height={intro.picture.height}
           alt={intro.picture.alt}
           src={intro.picture.src}
+          srcSet={PORTRAIT_SRCSET[intro.picture.src]}
+          sizes="(min-width: 768px) 320px, 128px"
           className="block h-auto w-32 max-w-full rounded-b-full object-cover object-center md:w-80"
         />
         <span className="bg-primary/10 absolute inset-0 rounded-b-full mix-blend-overlay" />
