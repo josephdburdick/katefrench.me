@@ -46,6 +46,7 @@ export default function Opening() {
       <span className="relative -order-1 justify-self-start md:order-none md:justify-self-center">
         <img
           decoding="async"
+          fetchPriority="high"
           width={intro.picture.width}
           height={intro.picture.height}
           alt={intro.picture.alt}
