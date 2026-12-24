@@ -88,4 +88,13 @@ describe("rendered pages", () => {
       expect(await res.text(), path).not.toContain("<!doctype")
     }
   })
+
+  it("inlines the stylesheet in each rendered page", async () => {
+    await seed()
+    for (const path of RENDERED_PATHS) {
+      const html = await (await page(path)).text()
+      expect(html, path).toContain("<style>main{color:red}</style>")
+      expect(html, path).not.toContain('rel="stylesheet"')
+    }
+  })
 })

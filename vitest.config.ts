@@ -5,7 +5,10 @@ import { defineConfig } from "vitest/config"
 
 export default defineConfig(async () => {
   const migrations = await readD1Migrations("./migrations")
-  const shell = readFileSync("./index.html", "utf8")
+  const shell = readFileSync("./index.html", "utf8").replace(
+    "</head>",
+    '<link rel="stylesheet" crossorigin href="/assets/index-test.css"></head>',
+  )
   return {
     plugins: [
       cloudflareTest({
@@ -17,12 +20,16 @@ export default defineConfig(async () => {
             LOCAL_SERVICES: "1",
             CONTACT_TO: "kate@example.com",
           },
-          // Stands in for the built assets: every path gets the app shell.
+          // Stands in for the built assets: the stylesheet, and the app shell for every other path.
           serviceBindings: {
-            ASSETS: () =>
-              new Response(shell, {
-                headers: { "content-type": "text/html; charset=utf-8" },
-              }),
+            ASSETS: (request) =>
+              new URL(request.url).pathname.endsWith(".css")
+                ? new Response("main{color:red}", {
+                    headers: { "content-type": "text/css" },
+                  })
+                : new Response(shell, {
+                    headers: { "content-type": "text/html; charset=utf-8" },
+                  }),
           },
         },
       }),
